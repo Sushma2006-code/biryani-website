@@ -1,0 +1,54 @@
+body {
+  background-color: #fff9f4;
+  font-family: 'Segoe UI', Tahoma, sans-serif;
+}
+
+header {
+  background-color: #8b3e2f;
+  color: #fff;
+  padding: 20px 60px;
+  font-size: 24px;
+}
+
+.logo {
+  color: #fff;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.logo span {
+  color: #de7417;
+}
+
+.login-box {
+  max-width: 400px;
+  margin: 100px auto;
+  padding: 40px;
+  background-color: #fff8f0;
+  box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+  border-radius: 15px;
+  text-align: center;
+}
+
+.login-box h2 {
+  color: #c1440e;
+  margin-bottom: 20px;
+}
+
+.login-box input {
+  width: 90%;
+  padding: 10px;
+  margin: 10px 0;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+}
+
+.login-box button {
+  padding: 10px 20px;
+  background-color: #c1440e;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  margin-top: 10px;
+}

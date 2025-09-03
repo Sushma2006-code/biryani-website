@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Search - Spotify Clone</title>
+    <link rel="stylesheet" href="homepage.css">
+    <link rel="stylesheet" href="search.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="main-container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="logo">
+                <img src="https://storage.googleapis.com/pr-newsroom-wp/1/2018/11/Spotify_Logo_RGB_White.png" alt="Spotify">
+            </div>
+            <ul class="nav-links">
+                <li>
+                    <i class="fas fa-home"></i>
+                    <a href="homepage.html">Home</a>
+                </li>
+                <li class="active">
+                    <i class="fas fa-search"></i>
+                    <a href="search.html">Search</a>
+                </li>
+                <li>
+                    <i class="fas fa-book"></i>
+                    <a href="library.html">Your Library</a>
+                </li>
+            </ul>
+            <div class="playlists">
+                <div class="playlist-actions">
+                    <div class="create-playlist">
+                        <div class="create-btn">
+                            <i class="fas fa-plus"></i>
+                        </div>
+                        <span>Create Playlist</span>
+                    </div>
+                    <div class="liked-songs">
+                        <div class="liked-btn">
+                            <i class="fas fa-heart"></i>
+                        </div>
+                        <span>Liked Songs</span>
+                    </div>
+                </div>
+                <div class="playlist-divider"></div>
+                <div class="playlist-list">
+                    <div class="playlist-item">
+                    </div>
+                    <div class="playlist-item">
+                    </div>
+                    <div class="playlist-item">
+                    </div>
+                    <div class="playlist-item">
+                    </div>
+                    <div class="playlist-item">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="content">
+            <div class="top-bar">
+                <div class="search-container">
+                    <div class="search-input">
+                        <i class="fas fa-search"></i>
+                        <input type="text" placeholder="What do you want to listen to?" id="search-input">
+                        <button class="clear-btn" id="clear-search"><i class="fas fa-times"></i></button>
+                    </div>
+                </div>
+                <div class="user-menu">
+                    <div class="user-profile">
+                        <i class="fas fa-user-circle"></i>
+                        <i class="fas fa-caret-down"></i>
+                    </div>
+                    <div class="dropdown-menu">
+                        <a href="#" class="menu-item">Account</a>
+                        <a href="#" class="menu-item">Profile</a>
+                        <div class="divider"></div>
+                        <a href="loginpage.html" class="menu-item">Log out</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="search-content">
+                <div class="filter-buttons">
+                    <button class="filter-btn active" data-type="all">All</button>
+                    <button class="filter-btn" data-type="songs">Songs</button>
+                    <button class="filter-btn" data-type="playlists">Playlists</button>
+                    <button class="filter-btn" data-type="artists">Artists</button>
+                    <button class="filter-btn" data-type="albums">Albums</button>
+                </div>
+
+                <!-- Songs Tab -->
+                <div class="search-tab" id="songs-tab">
+                    <div class="songs-grid">
+                        <div class="song-item">
+                            <img src="https://i.scdn.co/image/ab67616d0000b273d5f4378b1ffc9119fdc7306d" alt="Laapataa ladies">
+                            <div class="song-info">
+                                <h3>Sajni</h3>
+                                <p>Arjeeth singh</p>
+                            </div>
+                            <button class="play-btn"><i class="fas fa-play"></i></button>
+                        </div>
+                        <div class="song-item">
+                            <img src="https://i.scdn.co/image/ab67616d0000b2731b291d0933bd9890c1b354b7" alt="Guntur Kaaram">
+                            <div class="song-info">
+                                <h3>Kurchi Madathapetti</h3>
+                                <p>Thaman S</p>
+                            </div>
+                            <button class="play-btn"><i class="fas fa-play"></i></button>
+                        </div>
+                        <div class="song-item">
+                            <img src="https://i.scdn.co/image/ab67616d0000b273021413d7c67b1dc8f6609ed5" alt="Dilbar">
+                            <div class="song-info">
+                                <h3>Dilbar</h3>
+                                <p>Neha Kakkar</p>
+                            </div>
+                            <button class="play-btn"><i class="fas fa-play"></i></button>
+                        </div>
+                        <div class="song-item">
+                            <img src="https://i.scdn.co/image/ab67616d0000b273bde2708d57b1fbb64ca2a233" alt="Pushpa-2">
+                            <div class="song-info">
+                                <h3>Sooseki</h3>
+                                <p>Devi Sri Prasad</p>
+                            </div>
+                            <button class="play-btn"><i class="fas fa-play"></i></button>
+                        </div>
+
+                        <!-- Add more song items here -->
+                    </div>
+                </div>
+
+                <!-- Playlists Tab -->
+                <div class="search-tab" id="playlists-tab">
+                    <div class="playlists-grid">
+                        <div class="playlist-card">
+                            <img src="https://mosaic.scdn.co/640/ab67616d0000b2731dacfbc31cc873d132958af9" alt="Top Hits 2024">
+                            <h3>Top Hits 2024</h3>
+                            <p>Popular songs right now</p>
+                        </div>
+                        <div class="playlist-card">
+                            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRlPGfpo6-nCMnKVVuU0jShZRSJEI93Ow2Aow&s" alt="Chill Vibes">
+                            <h3>Chill Vibes</h3>
+                            <p>Relax and unwind</p>
+                        </div>
+                        <div class="playlist-card">
+                            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQPOXl5sSYhRSobsi3VuRF6ykQu_TDQNO7e4Q&s" alt="Workout Mix">
+                            <h3>Workout Mix</h3>
+                            <p>Get pumped up</p>
+                        </div>
+                        <div class="playlist-card">
+                            <img src="https://i.scdn.co/image/ab67706f00000002dce5bc8321d570243742d421" alt="Party Hits">
+                            <h3>Party Hits</h3>
+                            <p>Dance the night away</p>
+                        </div>
+                        <div class="playlist-card">
+                            <img src="https://i.scdn.co/image/ab67616d0000b2731e49ac58003becd2447bd10f" alt="Bollywood Beats">
+                            <h3>Bollywood Beats</h3>
+                            <p>Latest Bollywood hits</p>
+                        </div>
+                        <div class="playlist-card">
+                            <img src="https://image-cdn-fa.spotifycdn.com/image/ab67706c0000da84d38fb1104310e48a8477467f" alt="Indie Pop">
+                            <h3>Indie Pop</h3>
+                            <p>Discover new artists</p>
+                        </div>
+
+                        <!-- Add more playlist cards here -->
+                    </div>
+                </div>
+
+                <!-- Artists Tab -->
+                <div class="search-tab" id="artists-tab">
+                    <div class="artists-grid">
+                        <div class="artist-card">
+                            <img src="https://c.saavncdn.com/artists/Arijit_Singh_002_20230323062147_500x500.jpg" alt="Arijit Singh">
+                            <h3>Arijit Singh</h3>
+                            <p>Artist</p>
+                        </div>
+                        <div class="artist-card">
+                            <img src="https://i.scdn.co/image/ab6761610000e5ebc5911f22814f270d5004ae53" alt="Armaan Malik">
+                            <h3>Armaan Malik</h3>
+                            <p>Artist</p>
+                        </div>
+                        <div class="artist-card">
+                            <img src="https://i.scdn.co/image/ab6761610000517477c63908ac248d3bf6d42f27" alt="Neha Kakkar">
+                            <h3>Neha Kakkar</h3>
+                            <p>Artist</p>
+                        </div>
+                        <div class="artist-card">
+                            <img src="https://i.scdn.co/image/ab6761610000e5eb59303d54ce789210e745e1a9" alt="Shreya Ghoshal">
+                            <h3>Shreya Ghoshal</h3>
+                            <p>Artist</p>
+                        </div>
+                        <div class="artist-card">
+                            <img src="https://i.scdn.co/image/ab6761610000e5ebb19af0ea736c6228d6eb539c" alt="A.R. Rahman">
+                            <h3>A.R. Rahman</h3>
+                            <p>Artist</p>
+                        </div>
+                        <div class="artist-card">
+                            <img src="https://i.scdn.co/image/ab67616d00001e027b8d8ca1a8e14506c8f35233" alt="Badshah">
+                            <h3>Badshah</h3>
+                            <p>Artist</p>
+                            </div>
+                        <!-- Add more artist cards here -->
+                    </div>
+                </div>
+
+                <!-- Albums Tab -->
+                <div class="search-tab" id="albums-tab">
+                    <div class="albums-grid">
+                        <div class="album-card">
+                            <img src="https://i.scdn.co/image/ab67616d00001e02aeb151f6774b6edf52195631" alt="Animal">
+                            <h3>Animal</h3>
+                            <p>2023 • Various Artists</p>
+                        </div>
+                        <div class="album-card">
+                            <img src="https://i.scdn.co/image/ab67616d00001e02133ed89e20fc96e20378df9c" alt="Best Old Songs">
+                            <h3>Best Old Songs</h3>
+                            <p>2024 • Udit narayan</p>
+                        </div>
+                        <div class="album-card">
+                            <img src="https://i.scdn.co/image/ab67616d0000b27393236a51429d80c790ea0da3" alt="travel On">
+                            <h3>Travel On</h3>
+                            <p>Releases on May 28,2025 • Late Night Thought</p>
+                        </div>
+                        <div class="album-card">
+                            <img src="https://image-cdn-ak.spotifycdn.com/image/ab67706c0000da848a70c493ffeadcb5f037be16" alt="Heartstrings">
+                            <h3>Heartstrings</h3>
+                            <p>Releases on May 23,2025 • lexycat</p>
+                        </div>
+                        <div class="album-card">
+                            <img src="https://i.scdn.co/image/ab67616d0000b27305ac41f6e22562611a98e132" alt="Love Songs 2023">
+                            <h3>Love Songs 2023</h3>
+                            <p>2024 • Various Artists</p>
+                        </div>
+                        <div class="album-card">
+                            <img src="https://pickasso.spotifycdn.com/image/ab67c0de0000deef/dt/v1/img/wrapped/yts/en" alt="Best of 2024">
+                            <h3>Best of 2024</h3>
+                            <p>2024 • Various Artists</p>
+                            </div>
+                </div>
+                </div>
+
+                <!-- Browse All Section -->
+                <section class="br• owse-all">
+                    <h2>Browse all</h2>
+                    <div class="genre-grid">
+                        <div class="genre-card" style="background: linear-gradient(135deg, #FF4632, #450af5)">
+                            <h3>Pop</h3>
+                            <img src="https://i.scdn.co/image/ab67706f000000029249b35f23fb596b6f006a15" alt="Pop">
+                        </div>
+                        <div class="genre-card" style="background: linear-gradient(135deg, #148A08, #1DB954)">
+                            <h3>Hip-Hop</h3>
+                            <img src="https://i.scdn.co/image/ab67706f000000025a051b0271d3e98edfdc4c09" alt="Hip-Hop">
+                        </div>
+                        <div class="genre-card" style="background: linear-gradient(135deg, #E8115B, #CC0000)">
+                            <h3>Rock</h3>
+                            <img src="https://i.scdn.co/image/ab67706f00000002fe6d8d1019d5b302213e3730" alt="Rock">
+                        </div>
+                        <div class="genre-card" style="background: linear-gradient(135deg, #537AA1, #1E3264)">
+                            <h3>Indie</h3>
+                            <img src="https://i.scdn.co/image/ab67706f000000026e1034ebd7b7c86546c6acca" alt="Indie">
+                        </div>
+                        <div class="genre-card" style="background: linear-gradient(135deg, #FF9900, #8C1932)">
+                            <h3>Bollywood</h3>
+                            <img src="https://i.scdn.co/image/ab67706f00000002baf87fa47b70215fb7adf099" alt="Bollywood">
+                        </div>
+                        <div class="genre-card" style="background: linear-gradient(135deg, #608108, #FF4632)">
+                            <h3>Podcasts</h3>
+                            <img src="https://i.scdn.co/image/ab67706f00000002c414e7daf34690c9f983f76e" alt="Podcasts">
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Your top genres -->
+                <section class="top-genres">
+                    <h2>Your top genres</h2>
+                    <div class="genre-grid">
+                        <div class="genre-card" style="background: linear-gradient(135deg, #FF4632, #8C1932)">
+                            <h3>Indian Pop</h3>
+                            <img src="https://i.scdn.co/image/ab67706f000000025f7327d3fdc71af27917adba" alt="Indian Pop">
+                        </div>
+                       <div class="genre-card" style="background: linear-gradient(135deg, #0b29a2, #34cbd3)">
+                            <h3>Punjabi Hits</h3>
+                            <img src="https://image-cdn-ak.spotifycdn.com/image/ab67706c0000da847b9f470cdabff106b2c165c6" alt="Punjabi Hits">
+                       </div>
+                       <div class="genre-card" style="background: linear-gradient(135deg, #3a0874, #af6bd1)">
+                            <img src="https://image-cdn-ak.spotifycdn.com/image/ab67706c0000da84aa27c9288a15c200618dc3e1" alt="K-pop">
+                        <h3>K-pop</h3>
+                        </div>
+                        <div class="genre-card" style="background: linear-gradient(135deg, #5709d5, #397a9b)">
+                            <h3>New Wave Pop</h3>
+                            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSFzC66mxx1G6XfE-2Kj6xhXNwo2UyuGKV9tQ&s" alt="New Wave Pop"> 
+                        </div>
+                        <div class="genre-card" style="background: linear-gradient(135deg, #e72452, #d07567)">
+                            <h3>French Indie Pop</h3>
+                            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRqQ--MatnBCdHFVGlfqlDfGBXKUtp0RrpcOA&s" alt="French Indie Pop">
+                        </div>
+                        <div class="genre-card" style="background: linear-gradient(135deg, #2b8ea2, #062e56)">
+                            <h3>Pop</h3>
+                            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS4PoXQuN4xnno9nPRxmwaqBPEKco99QtwJHg&s" alt="Pop">
+                        </div>
+                    </div>
+                    </section>
+
+                <!-- All Results Tab -->
+                <div class="search-tab active" id="all-tab">
+                    <div class="recent-searches">
+                        <h2>Recent Searches</h2>
+                        <div class="search-grid">
+                            <div class="search-card">
+                                <img src="https://i.scdn.co/image/ab67616d00001e02aeb151f6774b6edf52195631" alt="Animal">
+                                <h3>Arjan Vailly</h3>
+                                <p>Song • Animal</p>
+                            </div>
+                            <div class="search-card">
+                                <img src="https://c.saavncdn.com/artists/Arijit_Singh_002_20230323062147_500x500.jpg" alt="Arijit Singh">
+                                <h3>Arijit Singh</h3>
+                                <p>Artist</p>
+                            </div>
+                              <div class="search-card">
+                                <img src="https://i.scdn.co/image/ab6761610000e5ebef6a8800763bf428e85940a6" alt="Sid Sriram">
+                                <h3>Sid Sriram</h3>
+                                <p>Artist</p>
+                            </div>
+                            <div class="search-card">
+                                <img src="https://i.scdn.co/image/ab67616d0000b2731b291d0933bd9890c1b354b7" alt="Guntur Kaaram">
+                                <h3>Kurchi Madathapetti</h3>
+                                <p>Song • Guntur Kaaram</p>
+                            </div>
+                            <div class="search-card">
+                                <img src="https://i.scdn.co/image/ab67616d0000b2731e49ac58003becd2447bd10f" alt="Bollywood Hits">
+                                <h3>Bollywood Hits</h3>
+                                <p>Playlist</p>
+                            </div>
+                            <div class="search-card">
+                                <img src="https://i.scdn.co/image/ab67616d0000b273cc13e52bdc047ad144da67ac" alt="Love Songs 2023">
+                                <h3>Love Songs 2023</h3>
+                                <p>Album</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Songs Tab -->
+                <div class="search-tab" id="songs-tab">
+                    <div class="songs-list">
+                        <div class="song-item">
+                            <img src="https://i.scdn.co/image/ab67616d00001e02aeb151f6774b6edf52195631" alt="Animal">
+                            <div class="song-info">
+                                <h3>Arjan Vailly</h3>
+                                <p>Bhupinder Babbal • Animal</p>
+                            </div>
+                            <span class="duration">3:45</span>
+                        </div>
+                        <div class="song-item">
+                            <img src="https://c.saavncdn.com/807/Guntur-Kaaram-Telugu-2024-20240111191001-500x500.jpg" alt="Guntur Kaaram">
+                            <div class="song-info">
+                                <h3>Kurchi Madathapetti</h3>
+                                <p>Thaman S • Guntur Kaaram</p>
+                            </div>
+                            <span class="duration">4:12</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Playlists Tab -->
+                <div class="search-tab" id="playlists-tab">
+                    <div class="playlist-grid">
+                        <div class="playlist-card">
+                            <img src="https://i.scdn.co/image/ab67706f00000002f184963c2a8c10398889ab37" alt="Telugu Party Mix">
+                            <h3>Telugu Party Mix</h3>
+                            <p>45 songs</p>
+                        </div>
+                        <div class="playlist-card">
+                            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQPmP0ZR4rTu3ZJO4oHXMyMeImV5byAjGV8Eg&s" alt="Bollywood Hits">
+                            <h3>Bollywood Hits</h3>
+                            <p>67 songs</p>
+                        </div>
+                            <div class="playlist-card">
+                            <img src="https://i.scdn.co/image/ab67616d0000b2737d9772f8d39de664ef0fd72b" alt="A.R Rahman Telugu Hits">
+                            <h3>A.R Rahman Telugu Hits</h3>
+                            <p>7 songs</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Artists Tab -->
+                <div class="search-tab" id="artists-tab">
+                    <div class="artists-grid">
+                        <div class="artist-card">
+                            <img src="https://i.scdn.co/image/ab67616d0000b273a405aa4cb0e9e897bdab57af" alt="AR Rahman">
+                            <h3>AR Rahman</h3>
+                            <p>Artist</p>
+                        </div>
+                        <div class="artist-card">
+                            <img src="https://i.scdn.co/image/ab67616d0000b2731edf696a64afb583b45e0f93" alt="Anirudh Ravichander">
+                            <h3>Anirudh Ravichander</h3>
+                            <p>Artist</p>
+                        </div>
+                        <div class="artist-card">
+                            <img src="https://i.scdn.co/image/ab6761610000e5eb1edc6d40afbea5426d0cfe0f" alt="Thaman S">
+                            <h3>Thaman S</h3>
+                            <p>Artist</p>
+                        </div>
+                        <div class="artist-card">
+                            <img src="https://i.scdn.co/image/ab67616d0000b273a84689382ade9c677bc3bcdc" alt="Devi Sri Prasad">
+                            <h3>Devi Sri Prasad</h3>
+                            <p>Artist</p>
+                        </div>
+                        <div class="artist-card">
+                            <img src="https://i.scdn.co/image/ab67616d00001e02c39780b754d7dfc349059902" alt="Harris Jayaraj">
+                            <h3>Harris Jayaraj</h3>
+                            <p>Artist</p>
+                        </div>
+                        <div class="artist-card">
+                            <img src="https://i.scdn.co/image/ab67616d00001e02cbb852c7ef0daf9f87816138" alt="Yuvan Shankar Raja">
+                            <h3>Yuvan Shankar Raja</h3>
+                            <p>Artist</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Player Bar -->
+        <div class="player">
+            <div class="now-playing">
+                <img src="https://i.scdn.co/image/ab67616d00001e02aeb151f6774b6edf52195631" alt="Now Playing">
+                <div class="track-info">
+                    <span class="track-name">Arjan Vailly</span>
+                    <span class="artist-name">Bhupinder Babbal</span>
+                </div>
+                <button class="like-btn">
+                    <i class="far fa-heart"></i>
+                </button>
+            </div>
+            
+            <div class="player-controls">
+                <div class="control-buttons">
+                    <button><i class="fas fa-shuffle"></i></button>
+                    <button><i class="fas fa-step-backward"></i></button>
+                    <button class="play-pause"><i class="fas fa-play"></i></button>
+                    <button><i class="fas fa-step-forward"></i></button>
+                    <button><i class="fas fa-redo"></i></button>
+                </div>
+                <div class="progress-bar">
+                    <span class="time">0:00</span>
+                    <div class="progress">
+                        <div class="progress-filled"></div>
+                    </div>
+                    <span class="time">3:45</span>
+                </div>
+            </div>
+
+            <div class="volume-controls">
+                <button><i class="fas fa-volume-up"></i></button>
+                <div class="volume-bar">
+                    <div class="volume-filled"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Toggle dropdown menu
+        document.querySelector('.user-profile').addEventListener('click', function(e) {
+            e.stopPropagation();
+            document.querySelector('.dropdown-menu').classList.toggle('show');
+        });
+
+        document.addEventListener('click', function(e) {
+            if (!e.target.closest('.user-menu')) {
+                document.querySelector('.dropdown-menu').classList.remove('show');
+            }
+        });
+
+        // Tab switching functionality
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const searchTabs = document.querySelectorAll('.search-tab');
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const type = btn.getAttribute('data-type');
+                
+                // Remove active class from all buttons and tabs
+                filterBtns.forEach(b => b.classList.remove('active'));
+                searchTabs.forEach(tab => tab.classList.remove('active'));
+
+                // Add active class to clicked button and corresponding tab
+                btn.classList.add('active');
+                const targetTab = document.getElementById(${type}-tab);
+                if (targetTab) {
+                    targetTab.classList.add('active');
+                    // Smooth animation for content switch
+                    targetTab.style.animation = 'fadeIn 0.3s ease-in-out';
+                    setTimeout(() => {
+                        targetTab.style.animation = ','
+                    }, 300);
+                }
+            });
+        });
+
+        // Search functionality
+        const searchInput = document.getElementById('search-input');
+        searchInput.addEventListener('input', function() {
+            const query = this.value.toLowerCase();
+            // Add your search logic here
+        });
+        function playSong(title, artist) {
+            document.getElementById('current-song-name').textContent = title;
+            document.getElementById('current-artist-name').textContent = artist;
+        }
+        </script>
+     <script src="js/musicPlayer.js"></script>
+    <script src="js/eventHandlers.js"></script>
+</body>
+</html>

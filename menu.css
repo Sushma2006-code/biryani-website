@@ -1,0 +1,148 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', Tahoma, sans-serif;
+}
+
+body {
+  background-color: #fff9f4;
+  color: #333;
+  font-size: 16px;
+}
+
+header {
+  background-color: #8b3e2f; /* deep biryani brown */
+  color: #fff;
+  padding: 20px 60px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.logo {
+  font-size: 28px;
+  font-weight: bold;
+  color: #fff;
+  text-decoration: none;
+}
+
+.logo span {
+  color: #de7417;
+}
+
+.navbar a {
+  margin: 0 12px;
+  color: #fff;
+  text-decoration: none;
+  text-transform: capitalize;
+  font-weight: 500;
+  transition: color 0.3s ease;
+}
+
+.navbar a:hover {
+  color: #ffc107;
+}
+
+.search-bar {
+  display: flex;
+  align-items: center;
+}
+
+.search-bar input {
+  padding: 7px 12px;
+  border: none;
+  border-radius: 4px 0 0 4px;
+  outline: none;
+  font-size: 15px;
+}
+
+.search-bar button {
+  padding: 7px 12px;
+  background-color: #ffc107;
+  border: none;
+  border-radius: 0 4px 4px 0;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+.search-bar button:hover {
+  background-color: #e0a800;
+}
+
+.menu-section {
+  padding: 60px 20px;
+  background-color: #fff;
+  text-align: center;
+}
+
+.menu-section h2 {
+  font-size: 2.5rem;
+  color: #c1440e;
+  margin-bottom: 40px;
+}
+
+.menu-items {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 25px;
+  max-width: 1000px;
+  margin: auto;
+}
+
+.menu-card {
+  background-color: #fff8f0;
+  padding: 20px;
+  border-radius: 15px;
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease;
+}
+
+.menu-card:hover {
+  transform: translateY(-5px);
+}
+
+.menu-card h3 {
+  font-size: 1.4rem;
+  color: #c1440e;
+  margin-bottom: 10px;
+}
+
+.menu-card p {
+  font-size: 1rem;
+  margin-bottom: 10px;
+}
+
+.menu-card span {
+  font-weight: bold;
+  color: #333;
+}
+
+/* ===== Add to Cart Button Styling ===== */
+.menu-card button {
+  margin-top: 12px;
+  background-color: #c1440e; /* matching the biryani orange */
+  color: #fff;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.1);
+}
+
+.menu-card button:hover {
+  background-color: #a5380c;
+  transform: scale(1.05);
+}
+
+.menu-card button:active {
+  transform: scale(0.95);
+  background-color: #8b2e0a;
+}

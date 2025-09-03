@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Your Cart</title>
+  <link rel="stylesheet" href="menu.css" /> 
+</head>
+<body>
+ <header>
+    <a href="#" class="logo">Biryani<span> House</span></a>
+    
+    <nav class="navbar">
+      <a href="index.html">home</a>
+      <a href="about.html">about</a>
+      <a href="menu.html">menu</a>
+      <a href="gallery.html">gallery</a>
+      <a href="location.html">location</a>
+      <a href="reviews.html">reviews</a>
+      <a href="contact.html">contact</a>
+      <a href="orders.html">orders</a>
+      <a href="cart.html">cart</a>
+      <a href="payment.html">payment</a>
+      <a href="confirm.html">confirm</a>
+       <a href="#" onclick="openLogin()">login</a>
+    </nav>
+
+    <div class="search-bar">
+      <input type="text" />
+      <button>🔍</button>
+    </div>
+  </header>
+
+
+<section class="menu-section">
+  <h2>Your Cart</h2>
+  <div id="cart-items" class="menu-items"></div>
+  <h3 id="total"></h3>
+
+  <div class="cart-actions">
+    <button onclick="clearCart()" class="cart-btn">Clear Cart</button>
+    <a href="payment.html" class="cart-btn proceed">Proceed to Payment</a>
+  </div>
+</section>
+
+<style>
+  .cart-actions {
+    text-align: center;
+    margin-top: 20px;
+  }
+
+  .cart-btn {
+    margin: 10px;
+    padding: 12px 24px;
+    font-size: 16px;
+    cursor: pointer;
+    background-color: #c1440e;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    text-decoration: none;
+    display: inline-block;
+    transition: background-color 0.3s ease;
+  }
+
+  .cart-btn:hover {
+    background-color: #a83b0c;
+  }
+</style>
+
+<script>
+  const cartItemsDiv = document.getElementById('cart-items');
+  const totalDiv = document.getElementById('total');
+
+  function loadCart() {
+    cartItemsDiv.innerHTML = "";
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+    let total = 0;
+
+    cart.forEach((entry, index) => {
+      const div = document.createElement('div');
+      div.className = 'menu-card';
+      div.innerHTML = `
+        <h3>${entry.item}</h3>
+        <p>Price: ₹${entry.price}</p>
+        <button onclick="removeItem(${index})" style="padding: 5px 10px; margin-top: 10px; background-color: #de7417; color: white; border: none; border-radius: 5px;">Remove</button>
+      `;
+      cartItemsDiv.appendChild(div);
+      total += entry.price;
+    });
+
+    totalDiv.textContent = `Total: ₹${total}`;
+  }
+
+  function removeItem(index) {
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+    cart.splice(index, 1);
+    localStorage.setItem("cart", JSON.stringify(cart));
+    loadCart();
+  }
+
+  function clearCart() {
+    localStorage.removeItem("cart");
+    loadCart();
+  }
+
+  window.onload = loadCart;
+</script>
+</body>
+</html>

@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Menu - Biryani House</title>
+  <link rel="stylesheet" href="menu.css" />
+</head>
+<body>
+   <header>
+    <a href="#" class="logo">Biryani<span> House</span></a>
+    
+    <nav class="navbar">
+      <a href="index.html">home</a>
+      <a href="about.html">about</a>
+      <a href="menu.html">menu</a>
+      <a href="gallery.html">gallery</a>
+      <a href="location.html">location</a>
+      <a href="reviews.html">reviews</a>
+      <a href="contact.html">contact</a>
+      <a href="orders.html">orders</a>
+      <a href="cart.html">cart</a>
+      <a href="payment.html">payment</a>
+      <a href="confirm.html">confirm</a>
+       <a href="#" onclick="openLogin()">login</a>
+    </nav>
+
+    <div class="search-bar">
+      <input type="text" />
+      <button>🔍</button>
+    </div>
+  </header>
+
+  <section class="menu-section">
+    <h2>Our Menu</h2>
+    <div class="menu-items">
+
+      <div class="menu-card">
+        <h3>Hyderabadi Biryani</h3>
+        <p>Spicy and aromatic layered biryani from Hyderabad.</p>
+        <span>₹250</span>
+        <button onclick="addToCart('Hyderabadi Biryani', 250)">Add to Cart</button>
+      </div>
+
+      <div class="menu-card">
+        <h3>Lucknowi Biryani</h3>
+        <p>Flavored with saffron and mild spices, straight from Awadh.</p>
+        <span>₹240</span>
+        <button onclick="addToCart('Lucknowi Biryani', 240)">Add to Cart</button>
+      </div>
+
+      <div class="menu-card">
+        <h3>Chicken Dum Biryani</h3>
+        <p>Juicy chicken slow-cooked with fragrant rice and spices.</p>
+        <span>₹230</span>
+        <button onclick="addToCart('Chicken Dum Biryani', 230)">Add to Cart</button>
+      </div>
+
+      <div class="menu-card">
+        <h3>Veg Biryani</h3>
+        <p>Loaded with fresh vegetables, herbs, and long-grain basmati rice.</p>
+        <span>₹180</span>
+        <button onclick="addToCart('Veg Biryani', 180)">Add to Cart</button>
+      </div>
+
+      <div class="menu-card">
+        <h3>Mutton Biryani</h3>
+        <p>Succulent mutton pieces slow-cooked with biryani rice and spices.</p>
+        <span>₹290</span>
+        <button onclick="addToCart('Mutton Biryani', 290)">Add to Cart</button>
+      </div>
+
+      <div class="menu-card">
+        <h3>Paneer Tikka Biryani</h3>
+        <p>Grilled paneer cubes layered with mildly spiced rice.</p>
+        <span>₹210</span>
+        <button onclick="addToCart('Paneer Tikka Biryani', 210)">Add to Cart</button>
+      </div>
+
+      <div class="menu-card">
+        <h3>Egg Biryani</h3>
+        <p>Boiled eggs nestled in a bed of fragrant rice and masala.</p>
+        <span>₹200</span>
+        <button onclick="addToCart('Egg Biryani', 200)">Add to Cart</button>
+      </div>
+
+      <div class="menu-card">
+        <h3>Fish Biryani</h3>
+        <p>Spiced fish fillets cooked with flavorful basmati rice.</p>
+        <span>₹260</span>
+        <button onclick="addToCart('Fish Biryani', 260)">Add to Cart</button>
+      </div>
+
+      <div class="menu-card">
+        <h3>Gongura Chicken Biryani</h3>
+        <p>Special gongura flavour with great spices and flavorful rice.</p>
+        <span>₹260</span>
+        <button onclick="addToCart('Gongura Chicken Biryani', 260)">Add to Cart</button>
+      </div>
+
+    </div>
+  </section>
+
+  <script>
+    function addToCart(itemName, price) {
+      let cart = JSON.parse(localStorage.getItem("cart")) || [];
+      cart.push({ item: itemName, price: price });
+      localStorage.setItem("cart", JSON.stringify(cart));
+      alert(`${itemName} added to cart!`);
+    }
+  </script>
+</body>
+</html>

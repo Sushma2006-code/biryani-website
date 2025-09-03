@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Order Now - Biryani House</title>
+  <link rel="stylesheet" href="orders.css" />
+</head>
+<body>
+<header>
+  <a href="#" class="logo">Biryani<span> House</span></a>
+  <nav class="navbar">
+    <a href="index.html">home</a>
+    <a href="about.html">about</a>
+    <a href="menu.html">menu</a>
+    <a href="gallery.html">gallery</a>
+    <a href="location.html">location</a>
+    <a href="reviews.html">reviews</a>
+    <a href="contact.html">contact</a>
+    <a href="orders.html">orders</a>
+    <a href="cart.html">cart</a>
+    <a href="payment.html">payment</a>
+    <a href="confirm.html">confirm</a>
+    <a href="#" onclick="openLogin()">login</a>
+  </nav>
+  <div class="search-bar">
+    <input type="text" />
+    <button>🔍</button>
+  </div>
+</header>
+
+<section class="order-section">
+  <h2>Place Your Order</h2>
+  <form class="order-form" id="orderForm">
+    <label for="name">Name:</label>
+    <input type="text" id="name" placeholder="Your Name" required /><br>
+
+    <label for="phone">Phone:</label>
+    <input type="tel" id="phone" placeholder="Your Phone Number" required /><br>
+
+    <label for="dish">Select Biryani:</label><br>
+    <select id="dish" required>
+      <option value="">--Choose a Dish--</option>
+      <option value="Hyderabadi Biryani">Hyderabadi Biryani - ₹250</option>
+      <option value="Chicken Dum Biryani">Chicken Dum Biryani - ₹220</option>
+      <option value="Veg Biryani">Veg Biryani - ₹180</option>
+      <option value="Mutton Biryani">Mutton Biryani - ₹280</option>
+      <option value="Paneer Tikka Biryani">Paneer Tikka Biryani - ₹210</option>
+      <option value="Fish Biryani">Fish Biryani - ₹260</option>
+      <option value="Nalli Gosh Biryani">Nalli Gosh Biryani - ₹300</option>
+      <option value="Lucknowi Biryani">Lucknowi Biryani - ₹240</option>
+      <option value="Gongura Biryani">Gongura Biryani - ₹230</option>
+      <option value="Prawns Biryani">Prawns Biryani - ₹270</option>
+      <option value="Chicken 65 Biryani">Chicken 65 Biryani - ₹220</option>
+    </select><br>
+
+    <label for="quantity">Quantity:</label>
+    <input type="number" id="quantity" min="1" max="10" value="1" required /><br>
+
+    <label for="address">Delivery Address:</label>
+    <textarea id="address" placeholder="Enter your address" required></textarea><br>
+
+    <h3 id="totalAmount">Total: ₹0</h3>
+    <button type="button" onclick="calculateTotal()">Calculate Total</button>
+    <button type="submit">Proceed to Payment</button>
+  </form>
+
+  <div id="paymentSection" style="display:none; margin-top: 20px;">
+    <h3>Payment</h3>
+    <p>Select Payment Method:</p>
+    <input type="radio" name="payment" value="phonepay" checked /> PhonePe
+    <input type="radio" name="payment" value="gpay" /> GPay
+    <input type="radio" name="payment" value="cod" /> Cash on Delivery
+    <br><br>
+    <button onclick="submitOrder()">Confirm Payment</button>
+  </div>
+</section>
+
+<script>
+  const prices = {
+    "Hyderabadi Biryani": 250,
+    "Chicken Dum Biryani": 220,
+    "Veg Biryani": 180,
+    "Mutton Biryani": 280,
+    "Paneer Tikka Biryani": 210,
+    "Fish Biryani": 260,
+    "Nalli Gosh Biryani": 300,
+    "Lucknowi Biryani": 240,
+    "Gongura Biryani": 230,
+    "Prawns Biryani": 270,
+    "Chicken 65 Biryani": 220
+  };
+
+  function calculateTotal() {
+    const dish = document.getElementById("dish").value;
+    const quantity = parseInt(document.getElementById("quantity").value);
+    if (dish && prices[dish]) {
+      const total = prices[dish] * quantity;
+      document.getElementById("totalAmount").innerText = `Total: ₹${total}`;
+    }
+  }
+
+  document.getElementById("orderForm").addEventListener("submit", function (e) {
+    e.preventDefault();
+    document.getElementById("paymentSection").style.display = "block";
+  });
+
+  function submitOrder() {
+    alert("Payment successful! Your order has been placed.");
+    window.location.href = "confirm.html"; // Redirect to confirmation page
+  }
+</script>
+</body>
+</html>
